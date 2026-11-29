@@ -1,0 +1,9 @@
+/.cache/
+/.lake/
+/docbuild/.lake/
+
+build_palomar.txt
+build_log.txt
+search/tie3_seg
+search/tie3_full_seg
+search/ties

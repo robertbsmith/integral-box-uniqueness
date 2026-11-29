@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["IntegralBoxUniqueness.not_minimum_surface_box_unique"],
+  "definition_names": [
+    "IntegralBoxUniqueness.SideTuple",
+    "IntegralBoxUniqueness.halfSurfaceArea",
+    "IntegralBoxUniqueness.IsAdmissible",
+    "IntegralBoxUniqueness.IsMinimizer"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

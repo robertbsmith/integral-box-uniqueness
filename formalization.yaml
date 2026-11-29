@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Minimum-surface integral boxes are not always unique"
+  description: >-
+    Rotgé and Tenenbaum asked whether, for every volume n and dimension k, the
+    integral box of volume n with minimal surface is unique up to the order of
+    its edges. This formalization answers the question negatively: for
+    n = 3232819590 = 2·3·5·7^3·11·13^4 the boxes 1183×1617×1690 and
+    1274×1365×1859 both have half-surface 6644911, the minimum over all boxes of
+    volume n. The Lean proof is kernel-checked, including the finite divisor
+    check that establishes minimality.
+  authors:
+    - "Robert Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11A05"]
+
+sources:
+  - title: "Counterexample n = 3232819590 to uniqueness of minimum-surface integral boxes"
+    type: original-proof
+    relationship: other
+    note: >-
+      Found by an exhaustive computer search over all n <= 10^10 in dimension 3
+      (programs in search/); it is the only tie in that range and hence the
+      smallest counterexample in dimension 3. The minimality of the search result
+      is not part of the Lean statement.
+  - title: "On integral boxes of minimal surface"
+    authors:
+      - "Jonathan Rotgé"
+      - "Gérald Tenenbaum"
+    id: "arXiv:2602.02349"
+    type: article
+    location: "https://arxiv.org/abs/2602.02349"
+    relationship: background
+    note: "Poses the uniqueness question in the Introduction, after (1.1)."
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Formal Conjectures: Arxiv/2602.02349/IntegralBoxUniqueness.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: formalization
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/a61ab09632df039ef8381b6ac8accc5ce4d954d7/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean"
+    relationship: background
+    note: >-
+      Source of the definitions, copied verbatim, and of the statement
+      minimum_surface_box_unique, which is negated here.
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the negation of the formal-conjectures statement
+    minimum_surface_box_unique (for every n >= 1 and k >= 2 there is exactly one
+    sorted minimum-surface box), with the same definitions, via the witness
+    n = 3232819590, k = 3. Not formalized: that this n is the smallest
+    counterexample in dimension 3 (established by the computer search only),
+    and anything about dimensions k >= 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agent with shell access on a local machine. It wrote and ran
+        the C/OpenMP search programs, the Lean proof, and exploratory tools
+        (Python, z3, PyTorch) that are not part of this repository.
+      cost:
+        wall_time: "about one day, in a single session on 29 Nov 2026"
+        spend_usd: "subscription-based"
+        hardware: "local machine (AMD Ryzen 7 9800X3D, NVIDIA RTX 5080)"
+      prompting_notes: >-
+        The human asked the agent to pick an open problem from formal-conjectures
+        with some chance of success and to settle it in Lean, and steered the
+        work. The agent chose the problem, designed the searches, found the
+        counterexample, and wrote the proof.
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed, agent-executed. The counterexample was checked by two
+    independent search programs and an exact Python enumeration before the Lean
+    proof, which checks minimality in the kernel without trusting them.
+
+fidelity:
+  divergences: >-
+    None known. The definitions in Challenge.lean are verbatim copies of those in
+    formal-conjectures, and the theorem is the negation of
+    minimum_surface_box_unique.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The copied definitions were compared byte for byte with the formal-conjectures
+    file. The proof was also checked directly against the formal-conjectures module,
+    as a proof of the negation of the type of minimum_surface_box_unique. The axioms
+    were inspected with #print axioms: only propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "IntegralBoxUniqueness"
+  statements:
+    - source: "Rotgé–Tenenbaum, arXiv:2602.02349, Introduction, the question following (1.1)"
+      lean: "IntegralBoxUniqueness.not_minimum_surface_box_unique"
+      module: "Challenge"
+      status: "proved"
+      note: "Negative answer to the question, as stated in formal-conjectures."
+
+acknowledgements: >-
+  Lean 4 and Mathlib; google-deepmind/formal-conjectures for the statement and
+  definitions; the Palomar template; Claude Code (Anthropic).
