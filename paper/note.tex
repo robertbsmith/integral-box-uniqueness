@@ -1,0 +1,173 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A counterexample to uniqueness of integral boxes of minimal surface}
+\author{Robert Smith}
+\address{Independent Researcher}
+\subjclass[2020]{11N25, 11A05}
+\keywords{integral boxes, minimal surface, divisors, formal verification}
+
+\begin{abstract}
+Rotg\'e and Tenenbaum asked whether the integral box of given volume $n$ and dimension $k$ with
+minimal surface is always unique up to the order of its edges. We show that it is not: for
+$n = 3232819590 = 2\cdot 3\cdot 5\cdot 7^3\cdot 11\cdot 13^4$ the boxes
+$1183\times1617\times1690$ and $1274\times1365\times1859$ both have minimal surface. An exhaustive
+search shows that this is the smallest counterexample in dimension~$3$. The result is formally
+verified in Lean~4.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{The question}
+
+For integers $k\ge2$ and $n\ge1$, an integral box of dimension $k$ and volume $n$ is a tuple
+$1\le d_1\le\dots\le d_k$ of integers with $d_1\cdots d_k=n$. Its surface is
+\[
+  \sigma(d_1,\dots,d_k)=2\sum_{1\le h\le k}\prod_{m\ne h}d_m=2n\sum_{1\le h\le k}\frac1{d_h}.
+\]
+Rotg\'e and Tenenbaum \cite{RT} study the boxes of minimal surface. They observe that for $k=2$
+the minimal box is unique: it is $(\max\{d\mid n: d\le\sqrt n\},\ \min\{d\mid n: d\ge\sqrt n\})$.
+They write that uniqueness ``is not necessarily granted in the general case. We leave this
+question open for the time being and merely indicate that numerical tests show that uniqueness
+holds for $k\in\{3,4,5\}$ and $n\le10^8$.''
+
+The question is stated formally, as \texttt{minimum\_surface\_box\_unique}, in the Formal
+Conjectures repository \cite{FC}.
+
+\section{The counterexample}
+
+\begin{theorem}\label{thm:main}
+Let $n=3232819590=2\cdot3\cdot5\cdot7^3\cdot11\cdot13^4$ and $k=3$. The integral boxes of volume
+$n$ with minimal surface are exactly
+\[
+  (1183,1617,1690)\quad\text{and}\quad(1274,1365,1859),
+\]
+and both have half-surface $6644911$.
+\end{theorem}
+
+\begin{proof}
+Both tuples have product $n$, and
+\[
+  1183\cdot1617+1617\cdot1690+1690\cdot1183
+  =1274\cdot1365+1365\cdot1859+1859\cdot1274=6644911.
+\]
+Let $x\le y\le z$ with $xyz=n$. If $x\le486$ then $yz=n/x\ge n/486>6651892$, so
+$xy+yz+zx>6644911$. If $x\ge487$, then $x^3\le n$ gives $x\le1478$, and $487y^2\le xyz=n$ gives
+$y\le2576$. The divisors of $n$ in $[487,1478]$ are
+\[
+  490, 507, 539, 546, 637, 686, 715, 735, 770, 845, 858, 910, 1001, 1014, 1029, 1078, 1155, 1183,
+  1274, 1365, 1430, 1470.
+\]
+For each of them, a direct check of every divisor $y$ of $n/x$ with $x\le y\le2576$ shows that
+$xy+yz+zx\ge6644911$, with equality only for the two stated boxes.
+\end{proof}
+
+So the answer to the question of Rotg\'e and Tenenbaum is negative already for $k=3$. The volume
+is beyond the range $n\le10^8$ of their tests.
+
+\begin{proposition}\label{prop:smallest}
+For $k=3$, no $n<3232819590$ has two distinct boxes of minimal surface, and $n=3232819590$ is the
+only such $n\le10^{10}$.
+\end{proposition}
+
+This was established by computer, with two independent programs. The first computes the minimum
+as $\min_{x}\bigl(n/x+x\,s(n/x)\bigr)$ over divisors $x\le n^{1/3}$, where $s(m)$ is the least
+value of $y+m/y$ over divisors $y$ of $m$. This is exact because every box arises from its
+smallest edge, and the two-dimensional optimum is unique. The second program enumerates every
+box with no shortcut. Both use a segmented sieve and cover their ranges completely. A separate
+search found no ties in any dimension $k\le27$ for $n\le10^8$. The programs are in the repository
+\cite{repo}.
+
+\section{Structure of ties in dimension three}
+
+The size of the smallest counterexample is explained by two necessary conditions.
+
+\begin{proposition}\label{prop:interleave}
+Let $a\le b\le c$ and $a'\le b'\le c'$ be distinct triples of positive integers with $abc=a'b'c'$
+and $ab+bc+ca=a'b'+b'c'+c'a'$, labelled so that $a'<a$. Then
+\[
+  a'<a\le b<b'\le c'<c,\qquad a'+b'+c'<a+b+c,\qquad (c-b')^2>c.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\Delta=(a+b+c)-(a'+b'+c')$. The two cubics $(t-a)(t-b)(t-c)$ and $(t-a')(t-b')(t-c')$
+differ by $\Delta t^2$, so for each $y\in\{a',b',c'\}$
+\[
+  (y-a)(y-b)(y-c)=-\Delta y^2,
+\]
+and for each $x\in\{a,b,c\}$, $(x-a')(x-b')(x-c')=\Delta x^2$. At $y=a'$ all three factors are
+negative, so $\Delta>0$. Hence $(c'-a)(c'-b)(c'-c)<0$, which forces $c'<c$. If $b'\le b$, then
+either $b'<a$, and then $a'b'c'<abc$, or $a\le b'\le b$, and then $(b'-a)(b'-b)(b'-c)\ge0$; both
+are impossible. So $b<b'$. Finally $(c-a')(c-b')(c-c')=\Delta c^2\ge c^2$ with
+$0<c-c'\le c-b'$ and $0<c-a'<c$, which gives $(c-b')^2>c$.
+\end{proof}
+
+For the counterexample, $1183<1274\le1365<1617\le1690<1859$ and $\Delta=8$.
+
+\begin{proposition}\label{prop:fourprimes}
+If $n$ has two distinct boxes of minimal surface in dimension $3$, then $n$ has at least four
+distinct prime factors.
+\end{proposition}
+
+\begin{proof}
+Label the boxes as in Proposition~\ref{prop:interleave}. Both are minimal, so each pair of edges
+of $(a,b,c)$ is an optimal two-dimensional split of its product. In particular $bc$ has no
+divisor strictly between $b$ and $c$, and $ac$ has none strictly between $a$ and $c$. Since
+$b',c'$ lie strictly between $b$ and $c$, none of $ab'$, $ac'$, $bb'$, $bc'$ divides $n$.
+
+Take $ab'\nmid n$, and let $p$ be a prime with $v_p(a)+v_p(b')>v_p(n)$. Write $e=v_p(n)$ and
+$\beta_1,\beta_2,\beta_3$ for the $p$-adic valuations of $a',b',c'$. Then
+$v_p(a)>\beta_1+\beta_3$, so $v_p(a-a')=\beta_1$ and $v_p(a-c')=\beta_3$. Taking $p$-adic
+valuations in $(a-a')(a-b')(a-c')=\Delta a^2$ gives $v_p(a-b')>v_p(a)$. That is only possible
+if $v_p(a)=v_p(b')$, and then both exceed $e/2$. In the same way, the conditions $bb'\nmid n$,
+$ac'\nmid n$ and $bc'\nmid n$ give primes $p_2,p_3,p_4$ at which, respectively, $b$ and $b'$, $a$
+and $c'$, and $b$ and $c'$ each carry more than half of the exponent of $p$ in $n$. Two of these
+four primes cannot coincide, because the edges of a single box would then carry more than the
+whole exponent of that prime in $n$. So $n$ has four distinct prime factors.
+\end{proof}
+
+In the counterexample these primes are $7$, $3$, $2$ and $5$. In particular, for $k=3$ the
+minimal box is unique whenever $n$ has at most three distinct prime factors.
+
+\section{Formal verification}
+
+The negative answer is proved in Lean~4 with Mathlib in the repository \cite{repo}, as the
+negation of the Formal Conjectures statement. The Lean proof shows that both boxes of
+Theorem~\ref{thm:main} have minimal surface, which suffices. That they are the only minimal
+boxes was checked by computer. The definitions are copied verbatim
+from \cite{FC}. The finite check in the proof of Theorem~\ref{thm:main} is evaluated by the Lean
+kernel. The proof depends only on the standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and it does not use \texttt{native\_decide}.
+Propositions~\ref{prop:interleave} and~\ref{prop:fourprimes} have also been checked in Lean.
+Proposition~\ref{prop:smallest} rests on the computer search only.
+
+\section*{Acknowledgements}
+
+The computer searches and the Lean formalisation were carried out with the AI coding agent Claude
+Code (Claude Opus 5.5, Anthropic), working under the author's direction.
+
+\begin{thebibliography}{9}
+
+\bibitem{RT}
+J.~Rotg\'e and G.~Tenenbaum, \emph{On integral boxes of minimal surface}, arXiv:2602.02349, 2026.
+
+\bibitem{FC}
+Google DeepMind, \emph{Formal Conjectures}, file
+\texttt{FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean},
+\url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{repo}
+R.~Smith, \emph{integral-box-uniqueness},
+\url{https://github.com/robertbsmith/integral-box-uniqueness}.
+
+\end{thebibliography}
+
+\end{document}

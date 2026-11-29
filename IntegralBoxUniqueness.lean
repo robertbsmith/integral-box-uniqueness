@@ -2,3 +2,5 @@ module
 
 public import IntegralBoxUniqueness.Basic
 public import IntegralBoxUniqueness.Counterexample
+public import IntegralBoxUniqueness.Interleave
+public import IntegralBoxUniqueness.ThreePrimes

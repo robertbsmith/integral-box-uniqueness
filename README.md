@@ -42,6 +42,20 @@ lake build
 ./scripts/verify-comparator.sh
 ```
 
+## Further results in Lean
+
+These are not part of the registered statement, but they explain why a counterexample has to
+be large.
+
+- `IntegralBoxUniqueness/Interleave.lean`: two different boxes $a \le b \le c$ and
+  $a' \le b' \le c'$ with the same volume and surface, named so that $a' < a$, satisfy
+  $a' < a \le b < b' \le c' < c$ and $(c - b')^2 > c$.
+- `IntegralBoxUniqueness/ThreePrimes.lean`: a tie between two minimal 3-dimensional boxes forces
+  $n$ to have at least four distinct prime factors. So the minimal box is unique whenever $n$ has
+  at most three. For the counterexample, these four primes are 7, 3, 2 and 5.
+
+`paper/note.tex` is a short write-up.
+
 ## Search programs
 
 `search/` has the C programs that found and confirmed the counterexample. Each uses OpenMP and a
