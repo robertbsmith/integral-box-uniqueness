@@ -7,11 +7,15 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{A counterexample to uniqueness of integral boxes of minimal surface}
+\title[Non-uniqueness of integral boxes of minimal surface]{A counterexample to uniqueness of integral boxes of minimal surface}
 \author{Robert Smith}
 \address{Independent Researcher}
 \subjclass[2020]{11N25, 11A05}
 \keywords{integral boxes, minimal surface, divisors, formal verification}
+
+
+
+\begin{document}
 
 \begin{abstract}
 Rotg\'e and Tenenbaum asked whether the integral box of given volume $n$ and dimension $k$ with
@@ -22,7 +26,6 @@ search shows that this is the smallest counterexample in dimension~$3$. The resu
 verified in Lean~4.
 \end{abstract}
 
-\begin{document}
 \maketitle
 
 \section{The question}
@@ -54,17 +57,17 @@ and both have half-surface $6644911$.
 
 \begin{proof}
 Both tuples have product $n$, and
-\[
-  1183\cdot1617+1617\cdot1690+1690\cdot1183
-  =1274\cdot1365+1365\cdot1859+1859\cdot1274=6644911.
-\]
+\begin{align*}
+  1183\cdot1617+1617\cdot1690+1690\cdot1183&=6644911,\\
+  1274\cdot1365+1365\cdot1859+1859\cdot1274&=6644911.
+\end{align*}
 Let $x\le y\le z$ with $xyz=n$. If $x\le486$ then $yz=n/x\ge n/486>6651892$, so
 $xy+yz+zx>6644911$. If $x\ge487$, then $x^3\le n$ gives $x\le1478$, and $487y^2\le xyz=n$ gives
 $y\le2576$. The divisors of $n$ in $[487,1478]$ are
-\[
-  490, 507, 539, 546, 637, 686, 715, 735, 770, 845, 858, 910, 1001, 1014, 1029, 1078, 1155, 1183,
-  1274, 1365, 1430, 1470.
-\]
+\begin{gather*}
+  490, 507, 539, 546, 637, 686, 715, 735, 770, 845, 858,\\
+  910, 1001, 1014, 1029, 1078, 1155, 1183, 1274, 1365, 1430, 1470.
+\end{gather*}
 For each of them, a direct check of every divisor $y$ of $n/x$ with $x\le y\le2576$ shows that
 $xy+yz+zx\ge6644911$, with equality only for the two stated boxes.
 \end{proof}
@@ -161,7 +164,7 @@ J.~Rotg\'e and G.~Tenenbaum, \emph{On integral boxes of minimal surface}, arXiv:
 
 \bibitem{FC}
 Google DeepMind, \emph{Formal Conjectures}, file
-\texttt{FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean},
+\texttt{Formal\-Conjectures/\allowbreak Arxiv/\allowbreak 2602.02349/\allowbreak Integral\-Box\-Uniqueness.lean},
 \url{https://github.com/google-deepmind/formal-conjectures}.
 
 \bibitem{repo}
