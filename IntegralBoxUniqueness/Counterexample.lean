@@ -1,7 +1,11 @@
 module
 
 public import IntegralBoxUniqueness.Basic
-public import Mathlib.Tactic
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum.Ineq
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Zify
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import IntegralBoxUniqueness.Interleave
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
 
 @[expose] public section
 
